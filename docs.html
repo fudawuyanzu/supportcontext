@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support Context Assistant - Documentation</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #172B4D; max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
+  h1 { font-size: 28px; } h2 { font-size: 20px; margin-top: 32px; } h3 { font-size: 16px; margin-top: 20px; }
+  code { background: #F4F5F7; padding: 1px 5px; border-radius: 3px; }
+  a { color: #0052CC; }
+  .note { background: #EAE6FF; border-radius: 6px; padding: 10px 14px; }
+</style>
+</head>
+<body>
+<h1>Support Context Assistant &mdash; Documentation</h1>
+<p>Support Context Assistant is a Jira Service Management app built on Atlassian Forge. When an agent opens a service request, it assembles the request&rsquo;s full context &mdash; the customer&rsquo;s history in the same project, matching Confluence help articles and known issues in Jira &mdash; and drafts a cited reply, together with a priority suggestion and a routing suggestion. It also triages new requests automatically and provides a Rovo agent with the same capabilities.</p>
+
+<h2>Getting started</h2>
+<ol>
+  <li>Install the app on your Jira site (Jira Service Management required).</li>
+  <li>Open any service request in the agent view.</li>
+  <li>Open the <strong>Support Context Brief</strong> panel. The first brief for a request takes a few seconds to generate; later views are instant because briefs are cached until the request changes.</li>
+</ol>
+<p class="note">Want to see it work on an empty site first? Load the built-in demo dataset (see below), or simply create a test request and watch auto-triage post its brief as an internal note.</p>
+
+<h2>The Support Context Brief panel</h2>
+<p>Each brief contains:</p>
+<ul>
+  <li><strong>Customer snapshot</strong> &mdash; a short summary of who the reporter is and what they need.</li>
+  <li><strong>Reporter history</strong> &mdash; the reporter&rsquo;s earlier requests <em>in the same service project</em>, newest first.</li>
+  <li><strong>Matching help articles</strong> &mdash; Confluence articles matched on the terms that matter (error codes and key phrases), not on raw text dumps.</li>
+  <li><strong>Known issues and linked issues</strong> &mdash; suspected known issues from Jira, plus issues already linked to the request.</li>
+  <li><strong>Priority suggestion</strong> and <strong>routing suggestion</strong> &mdash; each with its reasons spelled out.</li>
+  <li><strong>Draft reply</strong> &mdash; written in the language the customer wrote in. Edit it freely, choose whether it is posted as a public reply or an internal note, and press <em>Post draft to request</em> when you are satisfied.</li>
+  <li><strong>Sources cited in this brief</strong> &mdash; every fact in the brief points back to the request, article or known issue it came from.</li>
+</ul>
+<p>Use <em>Regenerate brief</em> to rebuild a brief from the latest request data.</p>
+
+<h2>Auto-triage</h2>
+<p>When a customer creates a new service request, the app assembles the same brief automatically and posts it as an <strong>internal note</strong> within seconds. Auto-triage output is never visible to customers, and the app never sends anything to a customer on its own &mdash; a human always reviews and posts.</p>
+
+<h2>Rovo agent</h2>
+<p>The Support Context Assistant agent can be asked about any request in Rovo Chat. It works through three actions:</p>
+<ul>
+  <li><em>Get request context</em> &mdash; the assembled context for a request.</li>
+  <li><em>Search knowledge base</em> &mdash; matching help articles and known issues.</li>
+  <li><em>Post request reply</em> &mdash; posts a reply, only after a human has reviewed and confirmed the exact text.</li>
+</ul>
+
+<h2>Demo dataset</h2>
+<p>Open <strong>Apps &rarr; Support Context Demo Data</strong> and choose <em>Load demo data</em>. The app creates a small fictional world &mdash; the &ldquo;Nimbus Sync&rdquo; help center with three help articles, one known issue with a workaround, and four sample requests (including a repeat sign-in failure and a billing question in French). <em>Remove demo data</em> deletes exactly what the loader created.</p>
+
+<h2>Data and privacy</h2>
+<p>The app runs entirely on Atlassian Forge and uses Atlassian-hosted AI models (Forge LLMs). Request data is processed inside the Atlassian platform and is not sent to external AI services or third-party servers. The only data the app stores is its own working data in Forge storage: cached briefs (invalidated whenever the request changes) and the bookkeeping for the demo dataset. See the <a href="./">privacy policy</a> for details.</p>
+
+<h2>Support</h2>
+<p>Questions or problems? Email <a href="mailto:zhouruize731@gmail.com">zhouruize731@gmail.com</a>. Support is best-effort on business days.</p>
+</body>
+</html>
