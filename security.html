@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security Policy — Support Context Assistant</title>
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.65;color:#172b4d}
+h1{font-size:28px}h2{font-size:20px;margin-top:32px}
+a{color:#0052cc}
+</style>
+</head>
+<body>
+<h1>Security Policy — Support Context Assistant</h1>
+<p><em>Last updated: December 12, 2026</em></p>
+<p>Support Context Assistant is an Atlassian Forge app for Jira Service Management, developed and maintained by SupportContext. This page describes our security controls, vulnerability management, and incident response process.</p>
+
+<h2>Architecture and data handling</h2>
+<ul>
+<li>The App runs entirely on Atlassian Forge ("Runs on Atlassian"). We operate <strong>no external servers</strong> and the App makes <strong>no outbound requests to third-party services of our own</strong>.</li>
+<li>Customer data never leaves the Atlassian platform. Briefs are generated with Atlassian's built-in Forge LLM capability, hosted by Atlassian.</li>
+<li>The only storage used is Forge's built-in key-value storage inside the customer's own site (cached briefs and demo-dataset bookkeeping). Uninstalling the App removes this data and revokes all access immediately.</li>
+<li>We have no access to customer sites or customer data.</li>
+</ul>
+
+<h2>Access control</h2>
+<ul>
+<li>Every user-invoked action verifies the calling user's permission before any privileged operation, using Forge's <code>authorize</code> API. Checks fail closed: if permission cannot be confirmed, the action is denied.</li>
+<li>Issue-level actions require the caller to be able to view/comment on that issue; demo-data management requires site-admin authority.</li>
+<li>The App requests only the Forge scopes it needs, shown to the installing admin at install time.</li>
+</ul>
+
+<h2>Vulnerability management</h2>
+<ul>
+<li>We follow Atlassian's Marketplace security requirements, including automated security scanning of every submitted version. Findings are fixed and resubmitted before release.</li>
+<li>Dependencies are limited to Atlassian's official Forge packages, kept current with platform updates.</li>
+<li><strong>Reporting a vulnerability:</strong> email <a href="mailto:security@supportcontextlabs.com">security@supportcontextlabs.com</a> with a description and, if possible, steps to reproduce. Please do not publicly disclose until we have had a reasonable chance to fix it.</li>
+<li>We acknowledge reports within 3 business days. Confirmed critical vulnerabilities are prioritized for an immediate fix and redeployment through the Marketplace; lower-severity issues are fixed in the next regular release.</li>
+<li>Security fixes are described in the version release notes on the Marketplace listing.</li>
+</ul>
+
+<h2>Incident response</h2>
+<p>If we become aware of a security incident affecting the App:</p>
+<ol>
+<li>We contain the issue first — e.g. shipping a fix, or if necessary requesting Atlassian suspend the App while we remediate.</li>
+<li>We notify Atlassian through its Marketplace security channels without undue delay.</li>
+<li>We notify affected customers via the Marketplace listing and the support contact on file, describing what happened, what data (if any) was involved, and what we have done.</li>
+<li>After resolution, we document the root cause and the preventive changes made.</li>
+</ol>
+<p>Because the App stores no customer data outside the customer's Atlassian site and we hold no customer credentials, the most likely incident surface is the App code itself, which is covered by the process above.</p>
+
+<h2>Contact</h2>
+<p>Security questions or reports: <a href="mailto:security@supportcontextlabs.com">security@supportcontextlabs.com</a><br>
+General support: <a href="mailto:support@supportcontextlabs.com">support@supportcontextlabs.com</a></p>
+</body>
+</html>
